@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CartagenaTransfer | Traslados Privados Cartagena ⇄ Aeropuerto de Alicante (ALC)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#071426',
+                            900: '#0B1F3A',
+                            800: '#122E53',
+                            700: '#1A3E6F',
+                        },
+                        gold: {
+                            400: '#E5BE5C',
+                            500: '#D4A843',
+                            600: '#B88D2D',
+                        },
+                        med: {
+                            50: '#F0F9FF',
+                            100: '#E0F2FE',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 50px -12px rgba(11, 31, 58, 0.12)',
+                        'card': '0 10px 30px -5px rgba(11, 31, 58, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animaciones suaves para transiciones y acordeón */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+            opacity: 0;
+        }
+        .faq-item.active .faq-content {
+            max-height: 300px;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        /* Fondo hero sutil con gradiente mediterráneo */
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(7, 20, 38, 0.92) 0%, rgba(18, 46, 83, 0.82) 100%),
+                        url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-700 bg-slate-50 antialiased selection:bg-med-500 selection:text-white">
+
+    <!-- ======================== 1. CABECERA / NAVEGACIÓN ======================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-navy-950/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-plane-departure text-navy-950 text-lg"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-white font-bold text-xl tracking-tight leading-none">
+                            Cartagena<span class="text-gold-400">Transfer</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-widest text-slate-300 mt-0.5">ALC ⇄ Cartagena</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Escritorio -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#reservar" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Reservar</a>
+                    <a href="#ventajas" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Ventajas</a>
+                    <a href="#tarifas" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Tarifas y Flota</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Preguntas Frecuentes</a>
+                    <a href="#contacto" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Botones CTA Cabecera -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="tel:+34611442430" class="flex items-center gap-2 text-sm font-semibold text-white hover:text-gold-400 transition-colors px-3 py-2">
+                        <i class="fa-solid fa-phone text-gold-400"></i>
+                        <span>611 442 430</span>
+                    </a>
+                    <a href="https://wa.me/34611442430?text=Hola,%20me%20gustar%C3%ADa%20reservar%20un%20transfer%20entre%20Cartagena%20y%20el%20Aeropuerto%20de%20Alicante." target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg shadow-emerald-500/20 transition-all hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-white/10 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#reservar" class="mobile-link block px-4 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-gold-400 font-medium">Reservar</a>
+            <a href="#ventajas" class="mobile-link block px-4 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-gold-400 font-medium">Ventajas</a>
+            <a href="#tarifas" class="mobile-link block px-4 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-gold-400 font-medium">Tarifas y Flota</a>
+            <a href="#faq" class="mobile-link block px-4 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-gold-400 font-medium">Preguntas Frecuentes</a>
+            <a href="#contacto" class="mobile-link block px-4 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-gold-400 font-medium">Contacto</a>
+            <div class="pt-3 flex flex-col gap-2">
+                <a href="tel:+34611442430" class="flex items-center justify-center gap-2 bg-white/10 text-white font-semibold py-3 rounded-xl">
+                    <i class="fa-solid fa-phone text-gold-400"></i> Llamar: 611 442 430
+                </a>
+                <a href="https://wa.me/34611442430" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-emerald-500 text-white font-semibold py-3 rounded-xl">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Escribir por WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== 2. SECCIÓN HERO + FORMULARIO DE RESERVA ======================== -->
+    <section id="reservar" class="hero-bg relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+        <!-- Detalles decorativos -->
+        <div class="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 rounded-full bg-med-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-32 -mb-32 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Columna Izquierda: Propuesta de Valor -->
+                <div class="lg:col-span-6 text-white space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gold-400">
+                        <i class="fa-solid fa-star text-xs"></i>
+                        <span>Servicio Premium Puerta a Puerta · 24/7</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                        Traslados Privados entre <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-200">Cartagena</span> y el <span class="text-med-500">Aeropuerto de Alicante</span>
+                    </h1>
+                    
+                    <p class="text-lg text-slate-300 leading-relaxed max-w-xl">
+                        Viaja sin esperas ni sorpresas en el precio. Vehículos cómodos, conductores locales y seguimiento de vuelos en tiempo real para que solo te preocupes de disfrutar tu viaje.
+                    </p>
+
+                    <!-- Indicadores de confianza rápidos -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/15 max-w-lg">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-white">~1h 10m</p>
+                            <p class="text-xs text-slate-400">Duración media</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-gold-400">140 €</p>
+                            <p class="text-xs text-slate-400">Tarifa fija / trayecto</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-white">4.9/5</p>
+                            <p class="text-xs text-slate-400">Valoración media</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formulario Interactivo de Reserva -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 border border-slate-100">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-navy-900">Calcula y Reserva tu Transfer</h2>
+                                <p class="text-xs sm:text-sm text-slate-500">Precio fijo garantizado · Sin pago por adelantado</p>
+                            </div>
+                            <span class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full bg-med-50 text-med-600">
+                                <i class="fa-solid fa-route"></i>
+                            </span>
+                        </div>
+
+                        <form id="booking-form" class="space-y-4">
+                            
+                            <!-- Selector Tipo de Viaje: Solo Ida / Ida y Vuelta -->
+                            <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl">
+                                <button type="button" id="btn-oneway" class="trip-type-btn py-2.5 px-4 rounded-lg text-sm font-semibold transition-all bg-navy-900 text-white shadow-sm">
+                                    Solo ida <span class="hidden sm:inline text-xs font-normal text-gold-400 ml-1">(140 €)</span>
+                                </button>
+                                <button type="button" id="btn-roundtrip" class="trip-type-btn py-2.5 px-4 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-navy-900">
+                                    Ida y vuelta <span class="hidden sm:inline text-xs font-normal text-gold-600 ml-1">(280 €)</span>
+                                </button>
+                            </div>
+
+                            <!-- Origen y Destino con botón de invertir -->
+                            <div class="relative space-y-3">
+                                <div>
+                                    <label for="origin-input" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Origen</label>
+                                    <div class="relative">
+                                        <i class="fa-solid fa-location-dot absolute left-3.5 top-1/2 -translate-y-1/2 text-med-600"></i>
+                                        <input type="text" id="origin-input" readonly value="Cartagena (Centro / Dirección exacta)" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-navy-900 focus:outline-none">
+                                    </div>
+                                </div>
+
+                                <!-- Botón Invertir Trayecto -->
+                                <button type="button" id="swap-route-btn" title="Invertir origen y destino" class="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white border-2 border-slate-200 text-navy-900 hover:border-med-500 hover:text-med-600 shadow-md flex items-center justify-center transition-all hover:rotate-180 duration-300">
+                                    <i class="fa-solid fa-right-left rotate-90 text-sm"></i>
+                                </button>
+
+                                <div>
+                                    <label for="dest-input" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Destino</label>
+                                    <div class="relative">
+                                        <i class="fa-solid fa-plane-arrival absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-600"></i>
+                                        <input type="text" id="dest-input" readonly value="Aeropuerto de Alicante-Elche (ALC)" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-navy-900 focus:outline-none">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fecha y Hora de Recogida -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="pickup-date" class="block text-xs font-semibold text-slate-600 mb-1">Fecha de recogida *</label>
+                                    <input type="date" id="pickup-date" required class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-navy-900 focus:ring-2 focus:ring-med-500 focus:border-med-500 outline-none">
+                                </div>
+                                <div>
+                                    <label for="pickup-time" class="block text-xs font-semibold text-slate-600 mb-1">Hora de recogida *</label>
+                                    <input type="time" id="pickup-time" required class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-navy-900 focus:ring-2 focus:ring-med-500 focus:border-med-500 outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Campos de Vuelta (Solo visibles en Ida y Vuelta) -->
+                            <div id="return-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-med-50/70 border border-med-100 rounded-xl">
+                                <div>
+                                    <label for="return-date" class="block text-xs font-semibold text-navy-800 mb-1">Fecha de vuelta *</label>
+                                    <input type="date" id="return-date" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-navy-900 focus:ring-2 focus:ring-med-500 outline-none">
+                                </div>
+                                <div>
+                                    <label for="return-time" class="block text-xs font-semibold text-navy-800 mb-1">Hora de vuelta *</label>
+                                    <input type="time" id="return-time" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-navy-900 focus:ring-2 focus:ring-med-500 outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Pasajeros y Número de Vuelo -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="passengers" class="block text-xs font-semibold text-slate-600 mb-1">Pasajeros *</label>
+                                    <select id="passengers" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-navy-900 focus:ring-2 focus:ring-med-500 outline-none">
+                                        <option value="1">1 Pasajero (Vehículo 5 plazas)</option>
+                                        <option value="2">2 Pasajeros (Vehículo 5 plazas)</option>
+                                        <option value="3">3 Pasajeros (Vehículo 5 plazas)</option>
+                                        <option value="4">4 Pasajeros (Vehículo 5 plazas)</option>
+                                        <option value="5">5 Pasajeros (Vehículo 7 plazas)</option>
+                                        <option value="6">6 Pasajeros (Vehículo 7 plazas)</option>
+                                        <option value="7">7 Pasajeros (Vehículo 7 plazas)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="flight-number" class="block text-xs font-semibold text-slate-600 mb-1">Nº de vuelo <span class="text-slate-400 font-normal">(opcional)</span></label>
+                                    <input type="text" id="flight-number" placeholder="Ej. FR4582 / IB1234" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-navy-900 focus:ring-2 focus:ring-med-500 outline-none uppercase">
+                                </div>
+                            </div>
+
+                            <!-- Nombre, Teléfono y Correo electrónico -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="client-name" class="block text-xs font-semibold text-slate-600 mb-1">Nombre completo *</label>
+                                    <input type="text" id="client-name" required placeholder="Tu nombre" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-navy-900 focus:ring-2 focus:ring-med-500 outline-none">
+                                </div>
+                                <div>
+                                    <label for="client-phone" class="block text-xs font-semibold text-slate-600 mb-1">Teléfono / WhatsApp *</label>
+                                    <input type="tel" id="client-phone" required placeholder="+34 600 000 000" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-navy-900 focus:ring-2 focus:ring-med-500 outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="client-email" class="block text-xs font-semibold text-slate-600 mb-1">Correo electrónico *</label>
+                                <input type="email" id="client-email" required placeholder="tu@correo.com" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-navy-900 focus:ring-2 focus:ring-med-500 outline-none">
+                            </div>
+
+                            <!-- Resumen de Precio Estimado en Tiempo Real -->
+                            <div class="bg-navy-900 text-white rounded-2xl p-4 flex items-center justify-between shadow-inner">
+                                <div>
+                                    <span id="vehicle-badge" class="inline-block text-[11px] font-semibold uppercase tracking-wider text-gold-400 mb-0.5">
+                                        Vehículo 5 plazas (1-4 pax)
+                                    </span>
+                                    <p class="text-xs text-slate-300">Precio final cerrado (IVA y peajes AP-7 incluidos)</p>
+                                </div>
+                                <div class="text-right">
+                                    <span id="estimated-price" class="text-3xl font-extrabold text-white">140 €</span>
+                                </div>
+                            </div>
+
+                            <!-- Botón Enviar Reserva -->
+                            <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-navy-950 font-bold py-4 px-6 rounded-xl shadow-lg shadow-gold-500/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base">
+                                <span>Solicitar Reserva Ahora</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== 3. SECCIÓN DE VENTAJAS (4 COLUMNAS) ======================== -->
+    <section id="ventajas" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-med-600 font-semibold text-sm uppercase tracking-wider">Por qué elegirnos</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-navy-900">Tu viaje al aeropuerto, sin estrés</h2>
+                <p class="mt-3 text-slate-500">Puntualidad, comodidad y tarifa transparente entre Cartagena y el Aeropuerto de Alicante.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Ventaja 1 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-med-200 hover:shadow-card transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-tag"></i>
+                    </div>
+                    <h3 class="font-bold text-navy-900 mb-2">Precio fijo sin sorpresas</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Tarifa cerrada de 140 € por trayecto (280 € ida y vuelta), sin taxímetro ni suplementos ocultos.</p>
+                </div>
+
+                <!-- Ventaja 2 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-med-200 hover:shadow-card transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-plane"></i>
+                    </div>
+                    <h3 class="font-bold text-navy-900 mb-2">Seguimiento de vuelos</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Monitorizamos tu vuelo en tiempo real para ajustar la hora de recogida si se adelanta o se retrasa.</p>
+                </div>
+
+                <!-- Ventaja 3 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-med-200 hover:shadow-card transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="font-bold text-navy-900 mb-2">Servicio puerta a puerta 24/7</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Te recogemos en tu domicilio, hotel o en la terminal de llegadas a cualquier hora, festivos incluidos.</p>
+                </div>
+
+                <!-- Ventaja 4 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-med-200 hover:shadow-card transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-bold text-navy-900 mb-2">Peajes AP-7 e IVA incluidos</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Sin gastos extra al final del viaje. Todo está incluido en la tarifa cerrada con conductores locales.</p>
+                </div>
+            </div>
+        </div>
+    <!-- ======================== 4. SECCIÓN DE TARIFAS Y VEHÍCULOS ======================== -->
+    <section id="tarifas" class="py-16 lg:py-24 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-med-600 font-semibold text-sm uppercase tracking-wider">Transparencia total</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-navy-900">Nuestros Vehículos y Tarifas</h2>
+                <p class="mt-3 text-slate-500">Disponemos exclusivamente de estos dos vehículos: uno de 5 plazas y uno de 7 plazas. Ambos con tarifa fija de 140 € por trayecto (280 € ida y vuelta) por el vehículo completo.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                
+                <!-- Tarjeta 1: Vehículo 5 plazas (Toyota Corolla) -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft border border-slate-100 flex flex-col">
+                    <div class="relative h-56 overflow-hidden bg-slate-200">
+                        <!-- IMPORTANTE: Guarda la foto de tu Toyota Corolla en la misma carpeta que index.html con el nombre taxi-5-plazas.jpg -->
+                        <img src="taxi-5-plazas.jpg" alt="Vehículo 5 plazas - Toyota Corolla blanco" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/0B1F3A/FFFFFF?text=Toyota+Corolla+5+Plazas'">
+                        <span class="absolute top-4 left-4 bg-navy-900/90 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+                            Hasta 4 pasajeros + equipaje
+                        </span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-navy-900">Vehículo 5 plazas</h3>
+                                <p class="text-sm text-slate-500">Toyota Corolla blanco</p>
+                            </div>
+                            <button type="button" onclick="openVehicleLightbox('taxi-5-plazas.jpg', 'Vehículo 5 plazas — Toyota Corolla blanco', 'Puerto de Cartagena · Hasta 4 pasajeros')" class="text-xs font-semibold text-med-600 hover:text-navy-900 bg-med-50 px-3 py-1.5 rounded-lg transition-colors">
+                                <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Ampliar
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-6 py-4 border-y border-slate-100 mb-6">
+                            <div class="flex items-center gap-2 text-sm font-medium text-navy-800">
+                                <i class="fa-solid fa-users text-med-600"></i> 1 - 4 Pasajeros
+                            </div>
+                            <div class="flex items-center gap-2 text-sm font-medium text-navy-800">
+                                <i class="fa-solid fa-suitcase-rolling text-med-600"></i> Equipaje amplio
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-slate-50 p-4 rounded-2xl text-center border border-slate-100">
+                                <p class="text-xs font-semibold text-slate-500 uppercase">Solo ida</p>
+                                <p class="text-3xl font-extrabold text-navy-900 mt-1">140 €</p>
+                            </div>
+                            <div class="bg-med-50 p-4 rounded-2xl text-center border border-med-100">
+                                <p class="text-xs font-semibold text-med-600 uppercase">Ida y vuelta</p>
+                                <p class="text-3xl font-extrabold text-navy-900 mt-1">280 €</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-8 flex-1">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Ideal para hasta 4 pasajeros + equipaje</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Cargadores USB y climatizador bizona</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Peajes AP-7 e IVA incluidos</li>
+                        </ul>
+
+                        <a href="#reservar" onclick="selectVehiclePreset(2)" class="w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-semibold py-3.5 rounded-xl transition-colors">
+                            Reservar Vehículo 5 plazas
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Vehículo 7 plazas (SEAT Alhambra) -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft border-2 border-gold-400 flex flex-col relative">
+                    <div class="absolute top-4 right-4 z-10 bg-gold-500 text-navy-950 text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
+                        Más espacio
+                    </div>
+                    <div class="relative h-56 overflow-hidden bg-slate-200">
+                        <!-- IMPORTANTE: Guarda la foto de tu SEAT Alhambra en la misma carpeta que index.html con el nombre taxi-7-plazas.jpg -->
+                        <img src="taxi-7-plazas.jpg" alt="Vehículo 7 plazas - SEAT Alhambra blanco" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/122E53/FFFFFF?text=SEAT+Alhambra+7+Plazas'">
+                        <span class="absolute top-4 left-4 bg-navy-900/90 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+                            Hasta 6-7 pasajeros + equipaje
+                        </span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-navy-900">Vehículo 7 plazas</h3>
+                                <p class="text-sm text-slate-500">SEAT Alhambra blanco</p>
+                            </div>
+                            <button type="button" onclick="openVehicleLightbox('taxi-7-plazas.jpg', 'Vehículo 7 plazas — SEAT Alhambra blanco', 'Puerto de Cartagena · Hasta 7 pasajeros')" class="text-xs font-semibold text-gold-600 hover:text-navy-900 bg-amber-50 px-3 py-1.5 rounded-lg transition-colors">
+                                <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Ampliar
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-6 py-4 border-y border-slate-100 mb-6">
+                            <div class="flex items-center gap-2 text-sm font-medium text-navy-800">
+                                <i class="fa-solid fa-users text-gold-600"></i> 5 - 7 Pasajeros
+                            </div>
+                            <div class="flex items-center gap-2 text-sm font-medium text-navy-800">
+                                <i class="fa-solid fa-suitcase-rolling text-gold-600"></i> Gran capacidad
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-slate-50 p-4 rounded-2xl text-center border border-slate-100">
+                                <p class="text-xs font-semibold text-slate-500 uppercase">Solo ida</p>
+                                <p class="text-3xl font-extrabold text-navy-900 mt-1">140 €</p>
+                            </div>
+                            <div class="bg-amber-50 p-4 rounded-2xl text-center border border-amber-200">
+                                <p class="text-xs font-semibold text-gold-600 uppercase">Ida y vuelta</p>
+                                <p class="text-3xl font-extrabold text-navy-900 mt-1">280 €</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-8 flex-1">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Ideal para hasta 6-7 pasajeros + equipaje</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Puertas correderas y máxima comodidad</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Peajes AP-7 e IVA incluidos</li>
+                        </ul>
+
+                        <a href="#reservar" onclick="selectVehiclePreset(6)" class="w-full text-center bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold py-3.5 rounded-xl transition-colors shadow-lg shadow-gold-500/20">
+                            Reservar Vehículo 7 plazas
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Franja visual rápida de ambos vehículos con vista ampliable -->
+            <div class="mt-12 max-w-5xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-med-600">Galería directa</span>
+                        <h3 class="text-xl font-bold text-navy-900">Vista rápida de nuestros 2 únicos vehículos</h3>
+                    </div>
+                    <p class="text-xs text-slate-500">Haz clic en cualquier fotografía para verla en grande</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <button type="button" onclick="openVehicleLightbox('taxi-5-plazas.jpg', 'Vehículo 5 plazas — Toyota Corolla blanco', '1-4 pasajeros · Tarifa fija 140 € / 280 €')" class="group text-left rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-med-500 transition-all">
+                        <div class="aspect-video overflow-hidden bg-slate-200">
+                            <img src="taxi-5-plazas.jpg" alt="Galería: Vehículo 5 plazas Toyota Corolla blanco en Cartagena" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/800x450/0B1F3A/FFFFFF?text=Taxi+5+Plazas+(taxi-5-plazas.jpg)'">
+                        </div>
+                        <div class="p-4 flex items-center justify-between">
+                            <div>
+                                <p class="font-bold text-navy-900 text-sm">5 plazas · Toyota Corolla</p>
+                                <p class="text-xs text-slate-500">Puerto de Cartagena</p>
+                            </div>
+                            <span class="text-xs font-semibold text-med-600 group-hover:translate-x-0.5 transition-transform">Ver foto <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></span>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="openVehicleLightbox('taxi-7-plazas.jpg', 'Vehículo 7 plazas — SEAT Alhambra blanco', '5-7 pasajeros · Tarifa fija 140 € / 280 €')" class="group text-left rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-gold-500 transition-all">
+                        <div class="aspect-video overflow-hidden bg-slate-200">
+                            <img src="taxi-7-plazas.jpg" alt="Galería: Vehículo 7 plazas SEAT Alhambra blanco en Cartagena" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/800x450/122E53/FFFFFF?text=Taxi+7+Plazas+(taxi-7-plazas.jpg)'">
+                        </div>
+                        <div class="p-4 flex items-center justify-between">
+                            <div>
+                                <p class="font-bold text-navy-900 text-sm">7 plazas · SEAT Alhambra</p>
+                                <p class="text-xs text-slate-500">Puerto de Cartagena</p>
+                            </div>
+                            <span class="text-xs font-semibold text-gold-600 group-hover:translate-x-0.5 transition-transform">Ver foto <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== 5. CÓMO FUNCIONA (3 PASOS) ======================== -->
+    <section class="py-16 lg:py-24 bg-navy-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold-400 font-semibold text-sm uppercase tracking-wider">Proceso sencillo</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold">Cómo funciona tu traslado</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 relative">
+                <!-- Línea conectora en escritorio -->
+                <div class="hidden md:block absolute top-10 left-[20%] right-[20%] h-0.5 bg-white/15"></div>
+
+                <!-- Paso 1 -->
+                <div class="relative text-center flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-med-500 to-med-600 text-white flex items-center justify-center text-2xl font-extrabold shadow-xl mb-6 relative z-10">
+                        1
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Reserva online en 1 minuto</h3>
+                    <p class="text-slate-300 text-sm max-w-xs leading-relaxed">Elige el sentido del viaje, la fecha y el número de pasajeros. Recibirás tu referencia al instante.</p>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="relative text-center flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex items-center justify-center text-2xl font-extrabold shadow-xl mb-6 relative z-10">
+                        2
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Confirmación y seguimiento</h3>
+                    <p class="text-slate-300 text-sm max-w-xs leading-relaxed">Te confirmamos por WhatsApp o teléfono y monitorizamos tu vuelo en el Aeropuerto de Alicante.</p>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="relative text-center flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-navy-950 flex items-center justify-center text-2xl font-extrabold shadow-xl mb-6 relative z-10">
+                        3
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Viaja cómodo puerta a puerta</h3>
+                    <p class="text-slate-300 text-sm max-w-xs leading-relaxed">Tu conductor te espera en la puerta acordada o en llegadas con un cartel con tu nombre.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== 6. PREGUNTAS FRECUENTES (ACORDEÓN) ======================== -->
+    <section id="faq" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-med-600 font-semibold text-sm uppercase tracking-wider">Resolvemos tus dudas</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-navy-900">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between p-5 text-left font-semibold text-navy-900 hover:bg-slate-100/70 transition-colors">
+                        <span>¿Qué pasa si mi vuelo se retrasa?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-med-600 ml-4"></i>
+                    </button>
+                    <div class="faq-content px-5 text-slate-600 text-sm leading-relaxed">
+                        <div class="pb-5">
+                            No tienes que preocuparte. Al facilitarnos tu número de vuelo, hacemos un seguimiento en tiempo real de las llegadas en el Aeropuerto de Alicante-Elche (ALC). Si tu vuelo se retrasa, reajustamos automáticamente la hora de recogida sin ningún coste adicional.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between p-5 text-left font-semibold text-navy-900 hover:bg-slate-100/70 transition-colors">
+                        <span>¿Dónde me espera el conductor en el aeropuerto?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-med-600 ml-4"></i>
+                    </button>
+                    <div class="faq-content px-5 text-slate-600 text-sm leading-relaxed">
+                        <div class="pb-5">
+                            Nuestro conductor te esperará en el hall de llegadas de la terminal del Aeropuerto de Alicante (planta 0), justo después de recoger tu equipaje y salir por la puerta de aduanas, sosteniendo un cartel con tu nombre para que nos identifiques al instante.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between p-5 text-left font-semibold text-navy-900 hover:bg-slate-100/70 transition-colors">
+                        <span>¿El precio de 140 € es por persona o por vehículo completo?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-med-600 ml-4"></i>
+                    </button>
+                    <div class="faq-content px-5 text-slate-600 text-sm leading-relaxed">
+                        <div class="pb-5">
+                            La tarifa fija de 140 € por trayecto (280 € ida y vuelta) es por el vehículo completo —tanto en nuestro vehículo de 5 plazas como en el de 7 plazas—, con IVA, peajes AP-7 y espera gratuita incluidos. Puedes abonar el importe directamente al conductor al finalizar el trayecto en efectivo, con tarjeta o por Bizum.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== 7. PIE DE PÁGINA ======================== -->
+    <footer id="contacto" class="bg-navy-950 text-slate-300 pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Columna 1: Marca -->
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center">
+                            <i class="fa-solid fa-plane-departure text-navy-950 text-lg"></i>
+                        </div>
+                        <span class="text-white font-bold text-xl">
+                            Cartagena<span class="text-gold-400">Transfer</span>
+                        </span>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Especialistas en traslados privados entre Cartagena y el Aeropuerto de Alicante-Elche Miguel Hernández (ALC).
+                    </p>
+                </div>
+
+                <!-- Columna 2: Enlaces Rápidos -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#reservar" class="hover:text-gold-400 transition-colors">Reservar Transfer</a></li>
+                        <li><a href="#ventajas" class="hover:text-gold-400 transition-colors">Ventajas del Servicio</a></li>
+                        <li><a href="#tarifas" class="hover:text-gold-400 transition-colors">Tarifas y Flota</a></li>
+                        <li><a href="#faq" class="hover:text-gold-400 transition-colors">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Contacto Directo (edita estos datos por los tuyos reales) -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Contacto Directo</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-gold-400 mt-1"></i>
+                            <span>Cartagena, 30201<br>Región de Murcia, España</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-gold-400"></i>
+                            <a href="tel:+34611442430" class="hover:text-white transition-colors">+34 611 442 430</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-gold-400"></i>
+                            <a href="mailto:reservas@cartagenatransfer.es" class="hover:text-white transition-colors">reservas@cartagenatransfer.es</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Horario -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Atención al Cliente</h4>
+                    <div class="bg-navy-900/80 border border-white/10 p-4 rounded-2xl space-y-2">
+                        <div class="flex items-center gap-2 text-emerald-400 text-sm font-semibold">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Operativos 24 horas / 7 días
+                        </div>
+                        <p class="text-xs text-slate-400">Realizamos traslados de madrugada, festivos y fines de semana bajo reserva previa.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra Inferior Legal -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 CartagenaTransfer. Todos los derechos reservados.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-slate-300 transition-colors">Aviso Legal</a>
+                    <a href="#" class="hover:text-slate-300 transition-colors">Política de Privacidad</a>
+                    <a href="#" class="hover:text-slate-300 transition-colors">Política de Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================== MODAL DE CONFIRMACIÓN DE RESERVA ======================== -->
+    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden transform transition-all">
+            <!-- Cabecera del Modal -->
+            <div class="bg-navy-900 px-6 py-6 text-center text-white relative">
+                <div class="w-16 h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center text-3xl mx-auto mb-3 shadow-lg shadow-emerald-500/30">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="text-2xl font-bold">¡Solicitud Recibida!</h3>
+                <p class="text-sm text-slate-300 mt-1">Tu código de referencia es:</p>
+                <div class="inline-flex items-center gap-2 mt-2 bg-white/10 border border-white/20 px-4 py-1.5 rounded-full">
+                    <span id="modal-ref" class="font-mono font-bold text-gold-400 tracking-wider text-lg">CT-0000</span>
+                    <button type="button" onclick="copyRef()" title="Copiar referencia" class="text-slate-300 hover:text-white">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+
+    <!-- ======================== LIGHTBOX DE VEHÍCULOS ======================== -->
+    <div id="vehicle-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-white/10">
+            <div class="flex items-center justify-between px-6 py-4 bg-navy-900 text-white">
+                <div>
+                    <h3 id="lightbox-title" class="font-bold text-lg">Vehículo</h3>
+                    <p id="lightbox-subtitle" class="text-xs text-gold-400"></p>
+                </div>
+                <button type="button" id="close-lightbox-btn" aria-label="Cerrar vista ampliada" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="bg-slate-950 flex items-center justify-center">
+                <img id="lightbox-img" src="" alt="" class="w-full max-h-[70vh] object-contain" onerror="this.src='https://placehold.co/1000x600/0B1F3A/FFFFFF?text=Imagen+no+encontrada'">
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== JAVASCRIPT INTERACTIVO ======================== -->
+    <script>
+        // Estado de la reserva
+        let isRoundTrip = false;
+        let isOriginCartagena = true;
+
+        // Referencias DOM
+        const btnOneWay = document.getElementById('btn-oneway');
+        const btnRoundTrip = document.getElementById('btn-roundtrip');
+        const returnFields = document.getElementById('return-fields');
+        const returnDateInput = document.getElementById('return-date');
+        const returnTimeInput = document.getElementById('return-time');
+        const originInput = document.getElementById('origin-input');
+        const destInput = document.getElementById('dest-input');
+        const swapRouteBtn = document.getElementById('swap-route-btn');
+        const passengersSelect = document.getElementById('passengers');
+        const estimatedPriceEl = document.getElementById('estimated-price');
+        const vehicleBadgeEl = document.getElementById('vehicle-badge');
+        const bookingForm = document.getElementById('booking-form');
+
+        // Referencias Modal
+        const modal = document.getElementById('confirmation-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalRef = document.getElementById('modal-ref');
+        const modalSummary = document.getElementById('modal-summary');
+        const modalWhatsappBtn = document.getElementById('modal-whatsapp-btn');
+
+        // Establecer fecha mínima hoy en los campos date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('pickup-date').min = today;
+        document.getElementById('pickup-date').value = today;
+        returnDateInput.min = today;
+
+        // Función para calcular el precio estimado (Tarifa fija: 140 € trayecto / 280 € ida y vuelta)
+        function calculatePrice() {
+            const pax = parseInt(passengersSelect.value, 10);
+            const price = isRoundTrip ? 280 : 140;
+            const vehicleText = pax <= 4
+                ? 'Vehículo 5 plazas (1-4 pax)'
+                : 'Vehículo 7 plazas (5-7 pax)';
+
+            estimatedPriceEl.textContent = `${price} €`;
+            vehicleBadgeEl.textContent = vehicleText;
+            return { price, vehicleText };
+        }
+
+        // Cambiar entre Solo Ida e Ida y Vuelta
+        btnOneWay.addEventListener('click', () => {
+            isRoundTrip = false;
+            btnOneWay.className = 'trip-type-btn py-2.5 px-4 rounded-lg text-sm font-semibold transition-all bg-navy-900 text-white shadow-sm';
+            btnRoundTrip.className = 'trip-type-btn py-2.5 px-4 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-navy-900';
+            returnFields.classList.add('hidden');
+            returnDateInput.required = false;
+            returnTimeInput.required = false;
+            calculatePrice();
+        });
+
+        btnRoundTrip.addEventListener('click', () => {
+            isRoundTrip = true;
+            btnRoundTrip.className = 'trip-type-btn py-2.5 px-4 rounded-lg text-sm font-semibold transition-all bg-navy-900 text-white shadow-sm';
+            btnOneWay.className = 'trip-type-btn py-2.5 px-4 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-navy-900';
+            returnFields.classList.remove('hidden');
+            returnDateInput.required = true;
+            returnTimeInput.required = true;
+            calculatePrice();
+        });
+
+        // Invertir Origen y Destino
+        swapRouteBtn.addEventListener('click', () => {
+            isOriginCartagena = !isOriginCartagena;
+            if (isOriginCartagena) {
+                originInput.value = 'Cartagena (Centro / Dirección exacta)';
+                destInput.value = 'Aeropuerto de Alicante-Elche (ALC)';
+            } else {
+                originInput.value = 'Aeropuerto de Alicante-Elche (ALC)';
+                destInput.value = 'Cartagena (Centro / Dirección exacta)';
+            }
+        });
+
+        // Recalcular al cambiar pasajeros
+        passengersSelect.addEventListener('change', calculatePrice);
+
+        // Preseleccionar vehículo desde la sección de tarifas
+        function selectVehiclePreset(pax) {
+            passengersSelect.value = pax;
+            calculatePrice();
+        }
+
+        // Lightbox para ampliar las fotos de los vehículos
+        const vehicleLightbox = document.getElementById('vehicle-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxSubtitle = document.getElementById('lightbox-subtitle');
+        const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+
+        function openVehicleLightbox(src, title, subtitle) {
+            lightboxImg.src = src;
+            lightboxImg.alt = title;
+            lightboxTitle.textContent = title;
+            lightboxSubtitle.textContent = subtitle;
+            vehicleLightbox.classList.remove('hidden');
+            vehicleLightbox.classList.add('flex');
+        }
+
+        function closeVehicleLightbox() {
+            vehicleLightbox.classList.add('hidden');
+            vehicleLightbox.classList.remove('flex');
+        }
+
+        closeLightboxBtn.addEventListener('click', closeVehicleLightbox);
+        vehicleLightbox.addEventListener('click', (e) => {
+            if (e.target === vehicleLightbox) {
+                closeVehicleLightbox();
+            }
+        });
+
+        // Enviar Formulario y mostrar Modal
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const { price, vehicleText } = calculatePrice();
+            const origin = originInput.value;
+            const dest = destInput.value;
+            const date = document.getElementById('pickup-date').value;
+            const time = document.getElementById('pickup-time').value;
+            const returnDate = returnDateInput.value;
+            const returnTime = returnTimeInput.value;
+            const pax = passengersSelect.value;
+            const flight = document.getElementById('flight-number').value.trim() || 'No especificado';
+            const name = document.getElementById('client-name').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+            const email = document.getElementById('client-email').value.trim();
+
+            // Generar número de referencia aleatorio
+            const refNumber = 'CT-' + Math.floor(1000 + Math.random() * 9000);
+            modalRef.textContent = refNumber;
+
+            // Construir HTML del resumen
+            let htmlSummary = `
+                <div class="flex justify-between"><span class="text-slate-500">Pasajero:</span> <span class="font-semibold text-navy-900">${name}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Teléfono:</span> <span class="font-semibold text-navy-900">${phone}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Correo:</span> <span class="font-semibold text-navy-900">${email}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Trayecto:</span> <span class="font-semibold text-navy-900">${isRoundTrip ? 'Ida y vuelta' : 'Solo ida'}</span></div>
+                <div class="pt-2 border-t border-slate-200">
+                    <p class="text-xs text-slate-500 uppercase font-semibold">Origen → Destino</p>
+                    <p class="font-medium text-navy-900 mt-0.5">${origin} <i class="fa-solid fa-arrow-right text-xs text-med-600 mx-1"></i> ${dest}</p>
+                </div>
+                <div class="flex justify-between"><span class="text-slate-500">Ida:</span> <span class="font-semibold text-navy-900">${date} a las ${time}</span></div>
+            `;
+
+            if (isRoundTrip) {
+                htmlSummary += `<div class="flex justify-between"><span class="text-slate-500">Vuelta:</span> <span class="font-semibold text-navy-900">${returnDate} a las ${returnTime}</span></div>`;
+            }
+
+            htmlSummary += `
+                <div class="flex justify-between"><span class="text-slate-500">Nº de vuelo:</span> <span class="font-semibold text-navy-900">${flight}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Vehículo:</span> <span class="font-semibold text-navy-900">${vehicleText} (${pax} pax)</span></div>
+                <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                    <span class="font-bold text-navy-900">Precio Total Cerrado:</span>
+                    <span class="text-xl font-extrabold text-med-600">${price} €</span>
+                </div>
+            `;
+
+            modalSummary.innerHTML = htmlSummary;
+
+            // Configurar botón de WhatsApp con el mensaje pre-rellenado
+            const waText = encodeURIComponent(
+                `Hola CartagenaTransfer, acabo de solicitar una reserva.\n` +
+                `Ref: ${refNumber}\n` +
+                `Nombre: ${name}\n` +
+                `Teléfono: ${phone}\n` +
+                `Correo: ${email}\n` +
+                `Trayecto: ${isRoundTrip ? 'Ida y vuelta' : 'Solo ida'}\n` +
+                `De: ${origin}\nA: ${dest}\n` +
+                `Ida: ${date} ${time}\n` +
+                (isRoundTrip ? `Vuelta: ${returnDate} ${returnTime}\n` : '') +
+                `Pasajeros: ${pax}\nVuelo: ${flight}\n` +
+                `Precio total cerrado: ${price} €`
+            );
+            modalWhatsappBtn.href = `https://wa.me/34611442430?text=${waText}`;
+
+            // Mostrar modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+
+        // Cerrar modal
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        });
+
+        // Copiar referencia usando execCommand
+        function copyRef() {
+            const tempInput = document.createElement('input');
+            tempInput.value = modalRef.textContent;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+        }
+
+        // Acordeón FAQ interactivo
+        document.querySelectorAll('.faq-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isActive = item.classList.contains('active');
+
+                // Cerrar los demás
+                document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+
+                // Abrir si estaba cerrado
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Inicializar cálculo
+        calculatePrice();
+    </script>
+</body>
+</html>
